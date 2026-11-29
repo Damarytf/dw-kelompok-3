@@ -1,116 +1,102 @@
--- PERTANYAAN BISNIS 1:
--- Bagaimana tren jumlah Purchase Order, kuantitas barang yang dipesan
--- (Order Qty), barang diterima (Received Qty), dan total nilai pembelian
--- (Line Total) berdasarkan tahun dan kuartal pemesanan (Order Date)?
--- ============================================================================
--- [Query 1 - Menjawab Pertanyaan Bisnis 1]
+DAFTAR PERTANYAAN BISNIS
+   Q1. Bagaimana tren nilai pembelian dan jumlah Purchase Order per tahun
+       dan per kuartal?
+   Q2. Vendor mana yang menjadi 10 pemasok dengan nilai pembelian terbesar?
+   Q3. Vendor mana yang memiliki tingkat penolakan barang (Rejection Rate)
+       tertinggi?
+   Q4. Metode pengiriman mana yang paling banyak dipakai, dan bagaimana
+       kinerja pemenuhan (Fulfillment Rate) serta penolakannya?
+   Q5. Wilayah (negara dan provinsi) mana yang memiliki nilai pembelian
+       terbesar?
+
+/* --------------------------------------------------------------------------
+   Q1. Tren nilai pembelian dan jumlah PO per tahun dan kuartal
+   -------------------------------------------------------------------------- */
 SELECT
-    {
-        [Measures].[Jumlah Purchase Order],
-        [Measures].[Order Qty],
-        [Measures].[Received Qty],
-        [Measures].[Line Total]
-    } ON COLUMNS,
-    NON EMPTY
-        CrossJoin(
-            [Order Date.Kalender].[Tahun].Members,
-            [Order Date.Kalender].[Kuartal].Members
-        ) ON ROWS
-FROM [Purchasing];
-
-
--- PERTANYAAN BISNIS 2:
--- Siapa 10 vendor dengan total nilai pembelian (Line Total) tertinggi, serta
--- bagaimana tingkat pemenuhan pesanan (Fulfillment Rate) dan tingkat
--- penolakan barang (Rejection Rate) dari masing-masing vendor tersebut?
--- ============================================================================
--- [Query 2 - Menjawab Pertanyaan Bisnis 2]
+  { [Measures].[Line Total], [Measures].[Jumlah Purchase Order] } ON COLUMNS,
+  NON EMPTY
+    Hierarchize(
+      Union(
+        [Order Date.Kalender].[Tahun].Members,
+        [Order Date.Kalender].[Kuartal].Members
+      )
+    ) ON ROWS
+FROM [Purchasing]
+ 
+ 
+/* --------------------------------------------------------------------------
+   Q2. Top 10 vendor berdasarkan nilai pembelian
+   -------------------------------------------------------------------------- */
 SELECT
-    {
-        [Measures].[Line Total],
-        [Measures].[Order Qty],
-        [Measures].[Received Qty],
-        [Measures].[Rejected Qty],
-        [Measures].[Fulfillment Rate],
-        [Measures].[Rejection Rate]
-    } ON COLUMNS,
-    NON EMPTY
-        TopCount(
-            [Vendor].[Vendor].Members,
-            10,
-            [Measures].[Line Total]
-        ) ON ROWS
-FROM [Purchasing];
-
-
--- PERTANYAAN BISNIS 3:
--- Bagaimana distribusi total biaya pembelian (Line Total), kuantitas stok
--- masuk (Stocked Qty), dan rata-rata harga beli satuan (Unit Price) untuk
--- setiap kategori dan subkategori produk, diurutkan dari nilai terbesar?
--- ============================================================================
--- [Query 3 - Menjawab Pertanyaan Bisnis 3]
+  { [Measures].[Line Total],
+    [Measures].[Jumlah Purchase Order],
+    [Measures].[Order Qty] } ON COLUMNS,
+  NON EMPTY
+    TopCount(
+      [Vendor].[Vendor].Members,
+      10,
+      [Measures].[Line Total]
+    ) ON ROWS
+FROM [Purchasing]
+ 
+ 
+/* --------------------------------------------------------------------------
+   Q3. 10 vendor dengan Rejection Rate tertinggi
+       (hanya vendor yang pernah mengirim barang / Received Qty > 0)
+   -------------------------------------------------------------------------- */
+WITH
+  SET [Vendor Pernah Kirim] AS
+    Filter(
+      [Vendor].[Vendor].Members,
+      [Measures].[Received Qty] > 0
+    )
 SELECT
-    {
-        [Measures].[Order Qty],
-        [Measures].[Stocked Qty],
-        [Measures].[Unit Price],
-        [Measures].[Line Total]
-    } ON COLUMNS,
-    NON EMPTY
-        Order(
-            CrossJoin(
-                [Produk].[Kategori].Members,
-                [Produk].[Subkategori].Members
-            ),
-            [Measures].[Line Total],
-            BDESC
-        ) ON ROWS
-FROM [Purchasing];
-
-
--- PERTANYAAN BISNIS 4:
--- Bagaimana perbandingan jumlah Purchase Order, volume barang diterima
--- (Received Qty), total nilai pembelian (Line Total), dan tingkat penolakan
--- (Rejection Rate) pada setiap metode pengiriman (Ship Method) di
--- masing-masing negara/wilayah (Country Region)?
--- ============================================================================
--- [Query 4 - Menjawab Pertanyaan Bisnis 4]
+  { [Measures].[Received Qty],
+    [Measures].[Rejected Qty],
+    [Measures].[Rejection Rate] } ON COLUMNS,
+  NON EMPTY
+    TopCount(
+      [Vendor Pernah Kirim],
+      10,
+      [Measures].[Rejection Rate]
+    ) ON ROWS
+FROM [Purchasing]
+ 
+ 
+/* --------------------------------------------------------------------------
+   Q4. Kinerja per metode pengiriman (diurutkan dari nilai pembelian terbesar)
+   -------------------------------------------------------------------------- */
 SELECT
-    {
-        [Measures].[Jumlah Purchase Order],
-        [Measures].[Received Qty],
-        [Measures].[Line Total],
-        [Measures].[Rejection Rate]
-    } ON COLUMNS,
-    NON EMPTY
-        CrossJoin(
-            [Geography].[Country Region].Members,
-            [Ship Method].[Ship Method].Members
-        ) ON ROWS
-FROM [Purchasing];
-
-
--- PERTANYAAN BISNIS 5:
--- Bagaimana kinerja masing-masing karyawan (Employee) berdasarkan jabatannya
--- (Job Title) dalam mengelola pengadaan barang, dilihat dari jumlah Purchase
--- Order, jumlah baris transaksi, total unit dipesan (Order Qty), dan total
--- nilai pembelian (Line Total)?
--- ============================================================================
--- [Query 5 - Menjawab Pertanyaan Bisnis 5]
+  { [Measures].[Jumlah Purchase Order],
+    [Measures].[Line Total],
+    [Measures].[Fulfillment Rate],
+    [Measures].[Rejection Rate] } ON COLUMNS,
+  NON EMPTY
+    Order(
+      [Ship Method].[Ship Method].Members,
+      [Measures].[Line Total],
+      BDESC
+    ) ON ROWS
+FROM [Purchasing]
+ 
+ 
+/* --------------------------------------------------------------------------
+   Q5. Nilai pembelian per negara dan provinsi
+       (urutan dalam negara dipertahankan, dari nilai terbesar)
+   -------------------------------------------------------------------------- */
 SELECT
-    {
-        [Measures].[Jumlah Purchase Order],
-        [Measures].[Jumlah Baris Transaksi],
-        [Measures].[Order Qty],
-        [Measures].[Line Total]
-    } ON COLUMNS,
-    NON EMPTY
-        Order(
-            CrossJoin(
-                [Employee].[Job Title].Members,
-                [Employee].[Employee].Members
-            ),
-            [Measures].[Line Total],
-            BDESC
-        ) ON ROWS
-FROM [Purchasing];
+  { [Measures].[Line Total],
+    [Measures].[Jumlah Purchase Order] } ON COLUMNS,
+  NON EMPTY
+    Order(
+      Hierarchize(
+        Union(
+          [Geography].[Negara].Members,
+          [Geography].[Provinsi].Members
+        )
+      ),
+      [Measures].[Line Total],
+      DESC
+    ) ON ROWS
+FROM [Purchasing]
+ 
