@@ -1,102 +1,142 @@
-DAFTAR PERTANYAAN BISNIS
-   Q1. Bagaimana tren nilai pembelian dan jumlah Purchase Order per tahun
-       dan per kuartal?
-   Q2. Vendor mana yang menjadi 10 pemasok dengan nilai pembelian terbesar?
-   Q3. Vendor mana yang memiliki tingkat penolakan barang (Rejection Rate)
-       tertinggi?
-   Q4. Metode pengiriman mana yang paling banyak dipakai, dan bagaimana
-       kinerja pemenuhan (Fulfillment Rate) serta penolakannya?
-   Q5. Wilayah (negara dan provinsi) mana yang memiliki nilai pembelian
-       terbesar?
 
-/* --------------------------------------------------------------------------
-   Q1. Tren nilai pembelian dan jumlah PO per tahun dan kuartal
-   -------------------------------------------------------------------------- */
+# DAFTAR PERTANYAAN BISNIS
+
+**Q1.** Bagaimana tren nilai pembelian dan jumlah Purchase Order (PO) berdasarkan tahun dan kuartal?
+
+**Q2.** Siapa saja 10 vendor yang memiliki nilai pembelian terbesar?
+
+**Q3.** Vendor mana yang memiliki tingkat penolakan barang (*Rejection Rate*) tertinggi?
+
+**Q4.** Metode pengiriman mana yang paling banyak digunakan, serta bagaimana kinerja pemenuhan (*Fulfillment Rate*) dan tingkat penolakannya?
+
+**Q5.** Negara dan provinsi mana yang memiliki nilai pembelian terbesar?
+
+---
+
+# QUERY ANALISIS BISNIS
+
+## Q1. Tren Nilai Pembelian dan Jumlah PO per Tahun dan Kuartal
+
+```sql
 SELECT
-  { [Measures].[Line Total], [Measures].[Jumlah Purchase Order] } ON COLUMNS,
-  NON EMPTY
-    Hierarchize(
-      Union(
-        [Order Date.Kalender].[Tahun].Members,
-        [Order Date.Kalender].[Kuartal].Members
-      )
-    ) ON ROWS
+    {
+        [Measures].[Line Total],
+        [Measures].[Jumlah Purchase Order]
+    } ON COLUMNS,
+
+    NON EMPTY
+        Hierarchize(
+            Union(
+                [Order Date.Kalender].[Tahun].Members,
+                [Order Date.Kalender].[Kuartal].Members
+            )
+        ) ON ROWS
+
 FROM [Purchasing]
- 
- 
-/* --------------------------------------------------------------------------
-   Q2. Top 10 vendor berdasarkan nilai pembelian
-   -------------------------------------------------------------------------- */
+```
+
+---
+
+## Q2. Top 10 Vendor Berdasarkan Nilai Pembelian
+
+```sql
 SELECT
-  { [Measures].[Line Total],
-    [Measures].[Jumlah Purchase Order],
-    [Measures].[Order Qty] } ON COLUMNS,
-  NON EMPTY
-    TopCount(
-      [Vendor].[Vendor].Members,
-      10,
-      [Measures].[Line Total]
-    ) ON ROWS
+    {
+        [Measures].[Line Total],
+        [Measures].[Jumlah Purchase Order],
+        [Measures].[Order Qty]
+    } ON COLUMNS,
+
+    NON EMPTY
+        TopCount(
+            [Vendor].[Vendor].Members,
+            10,
+            [Measures].[Line Total]
+        ) ON ROWS
+
 FROM [Purchasing]
- 
- 
-/* --------------------------------------------------------------------------
-   Q3. 10 vendor dengan Rejection Rate tertinggi
-       (hanya vendor yang pernah mengirim barang / Received Qty > 0)
-   -------------------------------------------------------------------------- */
+```
+
+---
+
+## Q3. Top 10 Vendor dengan Rejection Rate Tertinggi
+
+*Hanya menampilkan vendor yang pernah menerima pengiriman barang (Received Qty > 0).*
+
+```sql
 WITH
-  SET [Vendor Pernah Kirim] AS
-    Filter(
-      [Vendor].[Vendor].Members,
-      [Measures].[Received Qty] > 0
-    )
-SELECT
-  { [Measures].[Received Qty],
-    [Measures].[Rejected Qty],
-    [Measures].[Rejection Rate] } ON COLUMNS,
-  NON EMPTY
-    TopCount(
-      [Vendor Pernah Kirim],
-      10,
-      [Measures].[Rejection Rate]
-    ) ON ROWS
-FROM [Purchasing]
- 
- 
-/* --------------------------------------------------------------------------
-   Q4. Kinerja per metode pengiriman (diurutkan dari nilai pembelian terbesar)
-   -------------------------------------------------------------------------- */
-SELECT
-  { [Measures].[Jumlah Purchase Order],
-    [Measures].[Line Total],
-    [Measures].[Fulfillment Rate],
-    [Measures].[Rejection Rate] } ON COLUMNS,
-  NON EMPTY
-    Order(
-      [Ship Method].[Ship Method].Members,
-      [Measures].[Line Total],
-      BDESC
-    ) ON ROWS
-FROM [Purchasing]
- 
- 
-/* --------------------------------------------------------------------------
-   Q5. Nilai pembelian per negara dan provinsi
-       (urutan dalam negara dipertahankan, dari nilai terbesar)
-   -------------------------------------------------------------------------- */
-SELECT
-  { [Measures].[Line Total],
-    [Measures].[Jumlah Purchase Order] } ON COLUMNS,
-  NON EMPTY
-    Order(
-      Hierarchize(
-        Union(
-          [Geography].[Negara].Members,
-          [Geography].[Provinsi].Members
+    SET [Vendor Pernah Kirim] AS
+        Filter(
+            [Vendor].[Vendor].Members,
+            [Measures].[Received Qty] > 0
         )
-      ),
-      [Measures].[Line Total],
-      DESC
-    ) ON ROWS
+
+SELECT
+    {
+        [Measures].[Received Qty],
+        [Measures].[Rejected Qty],
+        [Measures].[Rejection Rate]
+    } ON COLUMNS,
+
+    NON EMPTY
+        TopCount(
+            [Vendor Pernah Kirim],
+            10,
+            [Measures].[Rejection Rate]
+        ) ON ROWS
+
 FROM [Purchasing]
- 
+```
+
+---
+
+## Q4. Analisis Kinerja Berdasarkan Metode Pengiriman
+
+*Data diurutkan berdasarkan nilai pembelian dari yang terbesar.*
+
+```sql
+SELECT
+    {
+        [Measures].[Jumlah Purchase Order],
+        [Measures].[Line Total],
+        [Measures].[Fulfillment Rate],
+        [Measures].[Rejection Rate]
+    } ON COLUMNS,
+
+    NON EMPTY
+        Order(
+            [Ship Method].[Ship Method].Members,
+            [Measures].[Line Total],
+            BDESC
+        ) ON ROWS
+
+FROM [Purchasing]
+```
+
+---
+
+## Q5. Analisis Nilai Pembelian Berdasarkan Negara dan Provinsi
+
+*Menampilkan nilai pembelian dan jumlah PO berdasarkan hierarki geografis.*
+
+```sql
+SELECT
+    {
+        [Measures].[Line Total],
+        [Measures].[Jumlah Purchase Order]
+    } ON COLUMNS,
+
+    NON EMPTY
+        Order(
+            Hierarchize(
+                Union(
+                    [Geography].[Negara].Members,
+                    [Geography].[Provinsi].Members
+                )
+            ),
+            [Measures].[Line Total],
+            DESC
+        ) ON ROWS
+
+FROM [Purchasing]
+```
