@@ -9,7 +9,7 @@ Status        : Hijau, Kuning, Merah
 ## 1. Target dan capaian
 | Target pekan ini | Status | Bukti (tautan file, commit, tangkapan layar) |
 |---|---|---|
-| Penyusunan olap/schema.xml sesuai desain cube pekan 10; memastikan tidak ada elemen merah di Schema Workbench. | Hijau | Menyusul |
+| Penyusunan olap/schema.xml sesuai desain cube pekan 10; memastikan tidak ada elemen merah di Schema Workbench. | Hijau | [schemaxml](https://github.com/Damarytf/dw-kelompok-3/blob/main/olap/schema.xml) |
 | Konfigurasi Dimensi Waktu melalui DimensionUsage di tingkat Schema (bukan di dalam cube) & urutan bulan yang benar. | Hijau | Menyusul |
 |Pembuatan minimal satu calculated member (misalnya margin persen atau harga rata-rata). | Hijau | Menyusul |
 |Penulisan minimal 5 query MDX di olap/query.mdx, masing-masing diberi nomor pertanyaan bisnis yang dijawab. | Hijau | [query mdx1](https://github.com/Damarytf/dw-kelompok-3/blob/main/Images/query%20mdx%20%231.jpeg), [query mdx2](https://github.com/Damarytf/dw-kelompok-3/blob/main/Images/query%20mdx%20%232.jpeg), [query mdx3](https://github.com/Damarytf/dw-kelompok-3/blob/main/Images/query%20mdx%20%233.jpeg), [query mdx4](https://github.com/Damarytf/dw-kelompok-3/blob/main/Images/query%20mdx%20%234.jpeg), [query mdx5](https://github.com/Damarytf/dw-kelompok-3/blob/main/Images/query%20mdx%20%235.jpeg) |
