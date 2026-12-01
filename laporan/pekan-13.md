@@ -30,3 +30,24 @@ Status        : Hijau, Kuning, Merah
 
 ## 4. Keputusan yang butuh persetujuan sponsor
 
+## 5. Rencana pekan depan (Isi masih template)
+
+| Target | Penanggung jawab |
+|---|---|
+| Pembuatan etl/t01_ekstrak.ktr & Salin tabel sumber ke staging (validasi jumlah baris). | Muhammad Zuna |
+| Transformasi tiap dimensi (.ktr per dimensi, aturan NULL sesuai dokumen mapping | Muhammad Zuna |
+| Desain & Implementasi SCD Tipe 2 (contoh dim_produk dari riwayat biaya dengan versi ganda) | Arya Kusuma Negara & Muhammad Zuna |
+| Transformasi fakta & Database lookup ke setiap dimensi dengan nilai default -1 | Muhammad Zuna |
+| Proses rekonsiliasi & analisis hasil query rekonsiliasi setelah job dijalankan dua kali berturut-turut. | Ibad |
+| Menyusun Laporan Pekan 12 menggunakan templat laporan progres (termasuk permintaan perubahan jika ada) untuk *Steering Review* pekan 12 |Damar Randu Y.T.F. |
+
+## 6. Kontribusi anggota
+
+| Nama | Peran | Yang dikerjakan pekan ini | Bukti commit |
+|---|---|---|---|
+| Damar Randu Y.T.F | Project Manager | Bertanggung jawab atas koordinasi keseluruhan progres pekan 12, penyusunan laporan akhir, serta memimpin presentasi dalam Steering Review pekan 13 | [Laporan Pekan 12)](https://github.com/Damarytf/dw-kelompok-3/blob/main/laporan/pekan-12.md)  |
+| Arya Kusuma Negara | Data Modeler | Bertanggung jawab memastikan kesiapan desain skema, aturan NULL pada dokumen mapping, serta mendefinisikan logika bisnis dan struktur SCD Tipe 2 (terutama pada dim_produk untuk penelusuran versi historis biaya) | [Link Menyusul] |
+| Muhammad Zuna | ETL Developer |Bertanggung jawab penuh atas implementasi teknis di Pentaho PDI (Kettle), mulai dari staging (t01_ekstrak.ktr), transformasi dimensi & fakta, database lookup (-1), pembuatan job utama (job_utama.kjb), hingga eksekusi skrip menggunakan Kitchen dari terminal | [Link Menyusul] |
+| Muhammad Irsyadul Ibad | OLAP Developer | Bertanggung jawab melakukan pengujian analitik, merancang dan mengeksekusi skrip rekonsiliasi, serta memvalidasi konsistensi data setelah job dijalankan berulang kali | [Link Menyusul] |
+| Ahmad Wildan Razaqi | Dashboard Developer | persiapan integrasi struktur data baru untuk kebutuhan visualisasi laporan/dashboard berikutnya, serta mendukung Project Manager dalam penyusunan laporan kesiapan data. | [Link Menyusul] |
+
