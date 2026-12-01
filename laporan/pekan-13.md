@@ -41,13 +41,13 @@ Status        : Hijau, Kuning, Merah
 | Proses rekonsiliasi & analisis hasil query rekonsiliasi setelah job dijalankan dua kali berturut-turut. | Ibad |
 | Menyusun Laporan Pekan 12 menggunakan templat laporan progres (termasuk permintaan perubahan jika ada) untuk *Steering Review* pekan 12 |Damar Randu Y.T.F. |
 
-## 6. Kontribusi anggota
+### 6. Kontribusi anggota
 
 | Nama | Peran | Yang dikerjakan pekan ini | Bukti commit |
-|---|---|---|---|
-| Damar Randu Y.T.F | Project Manager | Bertanggung jawab atas koordinasi keseluruhan progres pekan 12, penyusunan laporan akhir, serta memimpin presentasi dalam Steering Review pekan 13 | [Laporan Pekan 12)](https://github.com/Damarytf/dw-kelompok-3/blob/main/laporan/pekan-12.md)  |
-| Arya Kusuma Negara | Data Modeler | Bertanggung jawab memastikan kesiapan desain skema, aturan NULL pada dokumen mapping, serta mendefinisikan logika bisnis dan struktur SCD Tipe 2 (terutama pada dim_produk untuk penelusuran versi historis biaya) | [Link Menyusul] |
-| Muhammad Zuna | ETL Developer |Bertanggung jawab penuh atas implementasi teknis di Pentaho PDI (Kettle), mulai dari staging (t01_ekstrak.ktr), transformasi dimensi & fakta, database lookup (-1), pembuatan job utama (job_utama.kjb), hingga eksekusi skrip menggunakan Kitchen dari terminal | [Link Menyusul] |
-| Muhammad Irsyadul Ibad | OLAP Developer | Bertanggung jawab melakukan pengujian analitik, merancang dan mengeksekusi skrip rekonsiliasi, serta memvalidasi konsistensi data setelah job dijalankan berulang kali | [Link Menyusul] |
-| Ahmad Wildan Razaqi | Dashboard Developer | persiapan integrasi struktur data baru untuk kebutuhan visualisasi laporan/dashboard berikutnya, serta mendukung Project Manager dalam penyusunan laporan kesiapan data. | [Link Menyusul] |
+| :--- | :--- | :--- | :--- |
+| Damar Randu Y.T.F | Project Manager | Mengoordinasikan penyelesaian seluruh tugas Pekan 13, menghimpun bukti pengujian MDX vs SQL serta log/dokumentasi tim, dan menyusun laporan `laporan/pekan-14.md` untuk *Steering Review* Pekan 14 (termasuk rekap pertanyaan bisnis yang belum terjawab *cube*) | `[Link Menyusul]` |
+| Arya Kusuma Negara | Data Modeler | Menyelaraskan struktur dimensi, fakta, dan desain *cube* dari pekan sebelumnya agar sesuai dengan definisi skema serta konfigurasi Dimensi Waktu (`DimensionUsage` di tingkat *Schema*) | `[Link Menyusul]` |
+| Muhammad Zuna | ETL Developer | Mendukung verifikasi dan pengecekan konsistensi data di *Data Warehouse* apabila ditemukan selisih antara hasil query MDX dan query SQL pembanding | `[Link Menyusul]` |
+| Muhammad Irsyadul Ibad | OLAP Developer | Menyusun `olap/schema.xml` bebas elemen merah di Schema Workbench, mengonfigurasi Dimensi Waktu melalui `DimensionUsage` di tingkat *Schema* dengan urutan bulan yang benar, membuat *calculated member*, menulis minimal 5 query MDX di `olap/query.mdx` bernomor pertanyaan bisnis, serta menyiapkan bukti perbandingan MDX vs SQL dan penjelasan selisihnya | `[Link Menyusul]` |
+| Ahmad Wildan Razaqi | Dashboard Developer | Membantu merumuskan pertanyaan bisnis, menyelaraskan *calculated member* dan metrik analitik agar siap dipakai untuk visualisasi/laporan, serta meninjau pertanyaan bisnis yang belum dapat dijawab *cube* | `[Link Menyusul]` |
 
