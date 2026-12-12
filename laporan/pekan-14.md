@@ -17,3 +17,16 @@ Status        : Hijau, Kuning, Merah
 | Bukti angka cocok: untuk setiap bagian, satu angka dari Dashboard/Analysis, angka yang sama di OLAP view, dan hasil SQL pembanding dibandingkan per tahun. | Hijau | |
 | Bukti angka cocok: untuk setiap bagian, satu angka dari Dashboard/Analysis, angka yang sama di OLAP view, dan hasil SQL pembanding dibandingkan per tahun. | Hijau | |
 |README dengan langkah menjalankan seluruh proyek dari nol (termasuk Tomcat 9), tag rilis `v1.0`, dan latihan demo lengkap sekali dengan waktu dicatat. | Hijau | |
+
+## 2. Kendala pengerjaan
+
+| No. | Masalah Teknis | Solusi yang Dicoba |
+| :---: | :--- | :--- |
+| 1 | Penyesuaian struktur skrip DDL SQL untuk pembuatan tabel Data Warehouse (*Fact* & *Dimension*) serta penyusunan visualisasi *Star Schema* agar dapat diimpor ke Draw.io. | Memanfaatkan fitur *Advanced SQL Import* di Draw.io untuk menggenerasi skema relasi secara otomatis berdasarkan skrip DDL SQL. |
+| 2 | Jumlah *size* data AdventureWorks yang melebihi batas minimal (*size* > 40 MB). | Mengubah ukuran minimal *size* dari 40 MB ke 1000 MB. |
+
+## 3. Kendala tim
+
+* Tidak ada kendala berarti dalam komunikasi maupun pembagian kerja tim; seluruh anggota berkoordinasi dengan baik sesuai peran masing-masing.
+
+## 4. Keputusan yang butuh persetujuan sponsor
