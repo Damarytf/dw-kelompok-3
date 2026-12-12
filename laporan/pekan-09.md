@@ -15,7 +15,7 @@ Status        : Hijau, Kuning, Merah
 | Pilih proses bisnis | Hijau | Proses bisnis Pembelian (*Purchasing*) |
 | Tulis minimal 5 pertanyaan bisnis | Hijau | [Dokumen perencanaan 5 pertanyaan bisnis terukur](https://github.com/Damarytf/dw-kelompok-3/blob/main/docs/5%20Pertanyaan%20Bisnis_Pembelian_Adventureworks.md) |
 | Profil data sumber | Hijau | [Profil Data Sumber](https://github.com/Damarytf/dw-kelompok-3/tree/main/etl/Sumber%20profil), [Jumlah pesanan pembelian dan rentang tanggal transaksinya](https://github.com/Damarytf/dw-kelompok-3/blob/main/Images/jumlah%20pesanan%20dan%20rentang%20tanggal.jpeg), [Pengecekan Null](https://github.com/Damarytf/dw-kelompok-3/blob/main/Images/Pengecekan%20Null.jpeg), [berapa pesanan yang tidak punya employee](https://github.com/Damarytf/dw-kelompok-3/blob/main/Images/berapa%20pesanan%20yang%20tidak%20punya%20employee.jpeg), [jumlah baris detail sebagai calon jumlah baris fakta](https://github.com/Damarytf/dw-kelompok-3/blob/main/Images/jumlah%20baris%20detail%20sebagai%20calon%20jumlah%20baris%20fakta.jpeg)|
-| Rancang star schema versi 1 | Hijau | Skrip DDL SQL `FactPurchase` & tabel dimensi serta desain ERD Draw.io |
+| Rancang star schema versi 1 | Hijau | [Star Schema ver 1](https://github.com/Damarytf/dw-kelompok-3/blob/main/docs/star_scheme%20v1%20%26%20grain.md) |
 | Isi baris bus matrix tim kalian | Kuning | [Bus Matrix](https://github.com/Damarytf/dw-kelompok-3/blob/main/docs/bus_matrix_pembelian.md) |
 | Daftar risiko awal | Hijau | [Daftar Risiko Awal](https://github.com/Damarytf/dw-kelompok-3/blob/main/docs/Daftar%20Risiko%20Awal%20dan%20Penanganan.md) |
 | Tulis laporan pekan 09 | Hijau | Penyusunan laporan progres pekan 09 |
