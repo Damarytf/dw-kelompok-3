@@ -30,3 +30,13 @@ Status        : Hijau, Kuning, Merah
 * Tidak ada kendala berarti dalam komunikasi maupun pembagian kerja tim; seluruh anggota berkoordinasi dengan baik sesuai peran masing-masing.
 
 ## 4. Keputusan yang butuh persetujuan sponsor
+
+## 5. Kontribusi anggota
+
+| Nama | Peran | Yang dikerjakan pekan ini | Bukti commit |
+| :--- | :--- | :--- | :--- |
+| Damar Randu Y.T.F | Project Manager | Mengoordinasikan penyelesaian seluruh target Pekan 14, menyusun bukti kecocokan angka per tahun (Dashboard/Analysis = OLAP view = SQL), memperbarui `README.md` (langkah dari nol termasuk Tomcat) & membuat tag rilis `v1.0`, serta memimpin latihan demo lengkap sekali dan mencatat waktunya | `[Link Commit / README / Tag v1.0 / Demo]` |
+| Arya Kusuma Negara | Data Modeler | Menyelaraskan pembagian bagian laman Analysis mengikuti dimensi `schema.xml`, merumuskan minimal 3 temuan utama & 3 rekomendasi, menyusun Catatan data & penjelajah, serta menyiapkan query SQL pembanding per tahun | `[Link Commit / Analysis / SQL]` |
+| Muhammad Zuna | ETL Developer | Menyiapkan user database baca-saja dan menguji penolakan saat `DELETE`, memastikan `config.php` dan `koneksi.json` masuk `.gitignore`, serta membantu verifikasi hasil SQL pembanding | `[Link Commit / Uji DELETE / .gitignore]` |
+| Muhammad Irsyadul Ibad | OLAP Developer | Menjalankan Mondrian + JPivot di Tomcat 9 menggunakan schema pekan 13, menyiapkan minimal 5 query MDX (satu query per bagian Analysis), dan menghubungkan tautan dua arah dengan laman Analysis | `[Link Commit / OLAP View / MDX]` |
+| Ahmad Wildan Razaqi | Dashboard Developer | Membangun backend di `dashboard/api/` (query berparameter, endpoint Analysis & penjelajah), membuat laman Dashboard sesuai wireframe pekan 10 (min. 5 pertanyaan bisnis bernomor, filter global, bar chart mulai dari nol, tren semua bulan, cross-filter bila ada), menyusun narasi `data-v` & `data-expect` di Analysis, serta mengintegrasikan navigasi satu klik antar tiga laman | `[Link Commit / API / Dashboard / Analysis]` |
