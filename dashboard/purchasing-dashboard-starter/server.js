@@ -3,7 +3,7 @@ import dotenv from 'dotenv';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import pg from 'pg';
-import { registerApiRoutes } from './api/routes.js';
+import { registerApiRoutes } from './lib/routes.js';
 
 dotenv.config();
 
@@ -526,3 +526,5 @@ async function shutdown() {
 }
 process.on('SIGINT', shutdown);
 process.on('SIGTERM', shutdown);
+
+export default app;
