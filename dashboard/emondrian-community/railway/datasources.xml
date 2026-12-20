@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- Railway runtime: Purchasing only, on the project's existing Postgres over private networking.
+     Every ${env:...} value is read from the service's variables when a connection opens. -->
+<DataSources>
+  <DataSource>
+    <DataSourceName>Purchasing</DataSourceName>
+    <DataSourceDescription>Purchasing Data Warehouse</DataSourceDescription>
+    <URL>http://localhost:8080/emondrian/xmla</URL>
+    <DataSourceInfo>Provider=mondrian;Jdbc=jdbc:postgresql://${env:EMONDRIAN_SRC_PURCHASING_HOST}:${env:EMONDRIAN_SRC_PURCHASING_PORT}/${env:EMONDRIAN_SRC_PURCHASING_DB};JdbcUser=${env:EMONDRIAN_SRC_PURCHASING_USER};JdbcPassword=${env:EMONDRIAN_SRC_PURCHASING_PASSWORD};JdbcDrivers=org.postgresql.Driver</DataSourceInfo>
+    <ProviderName>Mondrian</ProviderName>
+    <ProviderType>MDP</ProviderType>
+    <AuthenticationMode>Unauthenticated</AuthenticationMode>
+    <Catalogs>
+      <Catalog name="Purchasing">
+        <Definition>/WEB-INF/schema/Purchasing.xml</Definition>
+      </Catalog>
+    </Catalogs>
+  </DataSource>
+</DataSources>
