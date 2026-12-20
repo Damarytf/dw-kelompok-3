@@ -10,7 +10,7 @@ Status        : Hijau, Kuning, Merah
 | Target pekan ini | Status | Bukti (tautan file, commit, tangkapan layar) |
 |---|---|---|
 | Backend di `dashboard/api/` dengan query berparameter, user baca-saja (teruji ditolak saat `DELETE`), `config.php` & `koneksi.json` masuk `.gitignore`, serta endpoint untuk laman Analysis dan penjelajah. | Hijau |  |
-| Laman Dashboard sesuai wireframe pekan 10: minimal 5 pertanyaan bisnis terjawab dan diberi label nomor, ada filter global, bar chart mulai dari nol, tren menampilkan semua bulan, serta cross-filter | Hijau |  |
+| Laman Dashboard sesuai wireframe pekan 10: minimal 5 pertanyaan bisnis terjawab dan diberi label nomor, ada filter global, bar chart mulai dari nol, tren menampilkan semua bulan, serta cross-filter | Hijau | [Tampilan Dashboard 1](https://github.com/Damarytf/dw-kelompok-3/blob/main/Images/Tampilan%20Dashboard%201.png), [Tampilan Dashboard 2](https://github.com/Damarytf/dw-kelompok-3/blob/main/Images/Tampilan%20Dashboard%202.png) |
 | Laman Analysis dengan bagian mengikuti dimensi `schema.xml` kelompok, minimal 3 temuan utama & 3 rekomendasi, angka narasi memakai `data-v` (tanpa peringatan merah), kalimat bergantung arah memakai `data-expect`, serta ada Catatan data dan penjelajah. | Hijau |  |
 | Laman OLAP view (Mondrian + JPivot di Tomcat 9 dengan schema pekan 13): satu query untuk setiap bagian Analysis (minimal 5) dan tautan dua arah antara Analysis dan OLAP view. | Kuning | |
 |Navigasi tiga laman (Dashboard, Analysis, OLAP view) berfungsi sehingga dari laman mana pun dua laman lain bisa dibuka dengan satu klik. | Hijau | |
