@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Purchasing Analysis Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">P</div>
+        <div><strong>Procure<span>IQ</span></strong><small>ANALYTICS WORKSPACE</small></div>
+      </div>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
+      <a class="nav-link" href="#purchasing"><span class="nav-icon">▤</span> Purchasing</a>
+      <a class="nav-link" href="#vendors"><span class="nav-icon">◉</span> Vendor Analysis</a>
+      <a class="nav-link" href="#delivery"><span class="nav-icon">⇢</span> Delivery Analysis</a>
+      <div class="sidebar-bottom">
+        <div class="connection-card">
+          <div class="connection-top"><span class="status-dot" id="connectionDot"></span><b id="connectionTitle">Checking OLAP</b></div>
+          <p id="connectionMessage">Memeriksa koneksi ke Mondrian.</p>
+        </div>
+        <div class="profile"><div class="avatar">K3</div><div><b>Kelompok 3</b><small>Purchasing Data Warehouse</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div><div class="eyebrow">DATA WAREHOUSE / ADVENTUREWORKS</div><h1>Purchasing Overview</h1><p class="subtitle">Pantau nilai pembelian, performa vendor, dan pemenuhan pesanan dalam satu tampilan.</p></div>
+        <div class="top-actions"><span class="live-indicator"><i></i> OLAP LIVE</span><button class="icon-button" id="refreshButton" aria-label="Refresh data" title="Refresh data">↻</button></div>
+      </header>
+
+      <section class="filter-row">
+        <div class="filter-copy"><span class="filter-icon">⏷</span><div><b>Filter Periode</b><small>Filter akan diterapkan ke seluruh visualisasi</small></div></div>
+        <label class="select-wrap"><span>Tahun</span><select id="yearFilter"><option value="">Semua Tahun</option></select></label>
+        <button class="reset-button" id="resetButton">Reset filter</button>
+      </section>
+
+      <div class="error-banner hidden" id="errorBanner" role="alert"><b>Koneksi data belum berhasil.</b><span id="errorText">Periksa koneksi Mondrian dan PostgreSQL.</span><button id="retryButton">Coba lagi</button></div>
+
+      <section class="section-heading" id="purchasing"><div><div class="eyebrow">KEY PERFORMANCE INDICATORS</div><h2>Ringkasan Pembelian</h2></div><span class="section-note" id="lastUpdated">Menunggu data OLAP</span></section>
+      <section class="kpi-grid">
+        <article class="kpi-card"><div class="kpi-head"><span>Total Nilai Pembelian</span><span class="kpi-symbol blue">↗</span></div><strong id="kpiPurchase">—</strong><small>Measure: Line Total</small></article>
+        <article class="kpi-card"><div class="kpi-head"><span>Jumlah Purchase Order</span><span class="kpi-symbol violet">▤</span></div><strong id="kpiPO">—</strong><small>Distinct count PO</small></article>
+        <article class="kpi-card"><div class="kpi-head"><span>Fulfillment Rate</span><span class="kpi-symbol green">✓</span></div><strong id="kpiFulfillment">—</strong><small>Received Qty / Order Qty</small></article>
+        <article class="kpi-card"><div class="kpi-head"><span>Rejection Rate</span><span class="kpi-symbol orange">!</span></div><strong id="kpiRejection">—</strong><small>Rejected Qty / Received Qty</small></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel panel-wide"><div class="panel-heading"><div><h3>Tren Nilai Pembelian</h3><p>Perbandingan nilai pembelian dan jumlah PO menurut tahun dan kuartal</p></div><span class="tag">Q1</span></div><div class="chart-wrap trend-chart"><canvas id="trendChart"></canvas></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Top 10 Vendor</h3><p>Berdasarkan nilai pembelian terbesar</p></div><span class="tag">Q2</span></div><div class="chart-wrap"><canvas id="vendorChart"></canvas></div></article>
+        <article class="panel"><div class="panel-heading"><div><h3>Rejection Rate Vendor</h3><p>10 vendor dengan tingkat penolakan tertinggi</p></div><span class="tag">Q3</span></div><div class="chart-wrap"><canvas id="rejectionChart"></canvas></div></article>
+        <article class="panel panel-wide" id="delivery"><div class="panel-heading"><div><h3>Kinerja Metode Pengiriman</h3><p>Jumlah PO, nilai pembelian, fulfillment, dan rejection</p></div><span class="tag">Q4</span></div><div class="chart-wrap"><canvas id="shippingChart"></canvas></div></article>
+        <article class="panel panel-wide"><div class="panel-heading"><div><h3>Nilai Pembelian Berdasarkan Wilayah</h3><p>Negara dan provinsi dengan nilai pembelian terbesar</p></div><span class="tag">Q5</span></div><div class="table-scroll"><table><thead><tr><th>Negara / Provinsi</th><th>Level</th><th>Nilai Pembelian</th><th>Jumlah PO</th></tr></thead><tbody id="geographyTable"><tr><td colspan="4" class="empty-cell">Menunggu data OLAP</td></tr></tbody></table></div></article>
+        <article class="panel" id="vendors"><div class="panel-heading"><div><h3>Vendor Teratas</h3><p>Detail 10 vendor berdasarkan pembelian</p></div></div><div class="table-scroll"><table><thead><tr><th>Vendor</th><th>Nilai Pembelian</th></tr></thead><tbody id="vendorTable"><tr><td colspan="2" class="empty-cell">Menunggu data OLAP</td></tr></tbody></table></div></article>
+      </section>
+      <footer class="footer"><span>Purchasing Analysis · Kelompok 3</span><span>Source: Mondrian OLAP · Cube Purchasing</span></footer>
+    </main>
+  </div>
+  <script src="/vendor/chart.js/chart.umd.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

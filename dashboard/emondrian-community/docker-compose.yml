@@ -1,0 +1,161 @@
+services:
+
+  eMondrian:
+    image: emondrian/emondrian:10.0.103
+    container_name: emondrian_service
+    volumes:
+      - ./logs:/usr/local/tomcat/logs
+      - ./datasources.xml:/usr/local/tomcat/webapps/emondrian/WEB-INF/datasources.xml
+      #- ./context.xml:/usr/local/tomcat/conf/context.xml   # Volume for Tomcat to update data immediately
+      #- ./mondrian.properties:/usr/local/tomcat/webapps/emondrian/WEB-INF/classes/mondrian.properties
+      - ./schema:/usr/local/tomcat/webapps/emondrian/WEB-INF/schema
+      #- ./clickhouse-jdbc-0.3.2-patch10-all.jar:/usr/local/tomcat/webapps/emondrian/WEB-INF/lib/clickhouse-jdbc-0.3.2-patch10-all.jar
+      - ./modules:/usr/local/tomcat/webapps/emondrian/modules
+      # JDBC drivers installed at run time (MCP install_driver); kept across image upgrades.
+      - ./drivers:/usr/local/tomcat/webapps/emondrian/drivers
+      # Files you hand to the server (a driver jar, say), read-only to it: MCP list_shared_files.
+      - ./share:/share:ro
+    # Data-source credentials (EMONDRIAN_SRC_<NAME>_USER / _PASSWORD / _TOKEN) come from .env; a
+    # connect string names them as ${env:EMONDRIAN_SRC_SALES_PASSWORD}. Restart after editing .env.
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      TZ: Europe/Zurich
+      # Tomcat defaults to 0027, which makes ./logs unreadable to the host user.
+      UMASK: "0022"
+      # No emondrian.mcp.connectString here any more: modules 0.0.0.48 removed the only
+      # two tools that read it (list-cubes, run-mdx-query), which saw just that one schema
+      # -- an agent asking for cubes got FoodMart's and never learned OnTime existed. Every
+      # remaining tool (list_catalogs, get_schema, execute_query, ...) reads datasources.xml.
+    restart: unless-stopped
+    networks:
+      - app_network
+    depends_on:
+      ontime-init:
+        condition: service_completed_successfully
+      synthetic-init:
+        condition: service_completed_successfully
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:24.3.2.23
+    volumes:
+      - ./clickhouse/datasets/ontime:/data/ontime
+      - clickhouse_data:/var/lib/clickhouse
+    environment:
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
+      CLICKHOUSE_PASSWORD: ""
+    restart: unless-stopped
+    ulimits:
+      nofile:
+        soft: 262144
+        hard: 262144
+    networks:
+      - app_network
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://127.0.0.1:8123/ping || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+      start_period: 10s
+
+  ontime-init:
+    image: clickhouse/clickhouse-server:24.3.2.23
+    volumes:
+      - ./clickhouse/datasets/ontime:/data/ontime:ro
+      - ./clickhouse/init-scripts/init-ontime.sh:/init-ontime.sh:ro
+    network_mode: "service:clickhouse"
+    depends_on:
+      clickhouse:
+        condition: service_healthy
+    entrypoint: ["/bin/bash", "/init-ontime.sh"]
+    restart: "no"
+
+  # The ClickHouse users of synthetic catalogs (modules/synthetic/clickhouse.properties), cut off
+  # from the real data. Their passwords are in .env.
+  synthetic-init:
+    image: clickhouse/clickhouse-server:24.3.2.23
+    volumes:
+      - ./clickhouse/init-scripts/init-synthetic.sh:/init-synthetic.sh:ro
+    network_mode: "service:clickhouse"
+    environment:
+      EMONDRIAN_SYN_WRITER_PASSWORD: ${EMONDRIAN_SYN_WRITER_PASSWORD:-}
+      EMONDRIAN_SYN_READER_PASSWORD: ${EMONDRIAN_SYN_READER_PASSWORD:-}
+    depends_on:
+      ontime-init:
+        condition: service_completed_successfully
+    entrypoint: ["/bin/bash", "/init-synthetic.sh"]
+    restart: "no"
+
+  olapClient:
+    image: emondrian/webolapclient:1.2.3
+    container_name: olap_client
+    restart: unless-stopped
+    networks:
+      - app_network
+
+  schemaEditor:
+    image: emondrian/schema-editor:1.1.0
+    container_name: schema_editor
+    restart: unless-stopped
+    networks:
+      - app_network
+
+  catalogEditor:
+    image: emondrian/catalog-editor:1.1.0
+    container_name: catalog_editor
+    restart: unless-stopped
+    networks:
+      - app_network
+
+  # Dashboards an AI agent builds through MCP, at /dashboard/. Needs a licence key with the
+  # DASHBOARD module in ./modules; without one it answers with where to get a key.
+  dashboard:
+    image: emondrian/dashboard:0.2.0
+    container_name: emondrian_dashboard
+    restart: unless-stopped
+    environment:
+      # By service name: Tomcat answers 400 to a Host header with an underscore (emondrian_service).
+      XMLA_URL: http://eMondrian:8080/emondrian/xmla
+      BROWSER_XMLA_URL: /xmla
+    volumes:
+      - dashboard_data:/data
+      # The licence keys, read-only: the Dashboard checks its own module.
+      - ./modules:/modules:ro
+    networks:
+      - app_network
+
+  emondrian_entry:
+    image: emondrian/entry:1.5.0
+    container_name: emondrian_entry
+    restart: unless-stopped
+    ports:
+      - "${EMONDRIAN_PORT:-80}:80"
+    env_file:
+      - .env
+    environment:
+      # Every route is on unless .env turns it off, so a .env without these lines (one
+      # written by hand with just EMONDRIAN_PORT) still gets /xmla, the tools and MCP.
+      ENABLE_SERVICE_EMONDRIAN: ${ENABLE_SERVICE_EMONDRIAN:-true}
+      ENABLE_SERVICE_OLAP_CLIENT: ${ENABLE_SERVICE_OLAP_CLIENT:-${ENABLE_SERVICE_WEB_OLAP_CLIENT:-true}}
+      ENABLE_SERVICE_SCHEMA_EDITOR: ${ENABLE_SERVICE_SCHEMA_EDITOR:-true}
+      ENABLE_SERVICE_CATALOG_EDITOR: ${ENABLE_SERVICE_CATALOG_EDITOR:-${ENABLE_SERVICE_SCHEMA_EDITOR:-true}}
+      ENABLE_SERVICE_MCP: ${ENABLE_SERVICE_MCP:-true}
+      ENABLE_SERVICE_DASHBOARD: ${ENABLE_SERVICE_DASHBOARD:-true}
+    networks:
+      - app_network
+    depends_on:
+      - eMondrian
+      - olapClient
+      - schemaEditor
+      - catalogEditor
+      - dashboard
+
+networks:
+  app_network:
+    driver: bridge
+
+volumes:
+  clickhouse_data:
+  dashboard_data:

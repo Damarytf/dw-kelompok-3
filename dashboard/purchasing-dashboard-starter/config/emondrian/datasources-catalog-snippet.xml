@@ -1,0 +1,6 @@
+<!-- Tambahkan elemen Catalog ini di dalam elemen <Catalogs> yang sudah ada
+     pada file datasources.xml milik instalasi eMondrian. Jangan menghapus catalog lain. -->
+<Catalog name="Purchasing">
+  <DataSourceInfo>Provider=mondrian;Jdbc=jdbc:postgresql://host.docker.internal:5432/dw_kelompok3;JdbcUser=postgres;JdbcPassword=GANTI_DENGAN_PASSWORD_POSTGRES;JdbcDrivers=org.postgresql.Driver</DataSourceInfo>
+  <Definition>/WEB-INF/schema/Purchasing.xml</Definition>
+</Catalog>

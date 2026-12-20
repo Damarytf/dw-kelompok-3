@@ -1,0 +1,26 @@
+# Environment and secrets
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Git metadata and dependencies
+**/.git/
+**/node_modules/
+**/.DS_Store
+
+# Logs and runtime files
+**/logs/
+*.log
+
+# Large OnTime dataset (>100 MB)
+dashboard/emondrian-community/clickhouse/datasets/ontime/On_Time_Reporting_Carrier_On_Time_Performance_(1987_present)_2022_1.csv
+dashboard/purchasing-dashboard-starter/config/dw_kelompok3_postgresql.sql
+
+# eMondrian proprietary modules - obtain from authorized distribution
+dashboard/emondrian-community/modules/emondrian-dax-*.jar
+dashboard/emondrian-community/modules/emondrian-mcp-*.jar
+dashboard/emondrian-community/modules/emondrian-license-*.jar
+dashboard/emondrian-community/modules/emondrian-synthetic-*.jar

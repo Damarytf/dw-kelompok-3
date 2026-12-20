@@ -1,0 +1,182 @@
+<Schema name="dw_kelompok_3" description="Star Schema Data Warehouse Purchasing - dw_kelompok_3">
+  <Dimension type="TimeDimension" visible="true" highCardinality="false" name="Tanggal" description="Dimensi Waktu">
+    <Hierarchy name="Kalender" visible="true" hasAll="true" allMemberName="Semua Waktu" primaryKey="tanggal_key">
+      <Table name="dim_tanggal">
+      </Table>
+      <Level name="Tahun" visible="true" column="tahun" type="Integer" uniqueMembers="true" levelType="TimeYears" hideMemberIf="Never">
+      </Level>
+      <Level name="Semester" visible="true" column="semester" type="Integer" uniqueMembers="false" levelType="TimeHalfYears" hideMemberIf="Never">
+      </Level>
+      <Level name="Kuartal" visible="true" column="kuartal" type="Integer" uniqueMembers="false" levelType="TimeQuarters" hideMemberIf="Never">
+      </Level>
+      <Level name="Bulan" visible="true" column="bulan" nameColumn="nama_bulan" ordinalColumn="bulan" type="Integer" uniqueMembers="false" levelType="TimeMonths" hideMemberIf="Never">
+      </Level>
+      <Level name="Tanggal" visible="true" column="tanggal" type="Date" uniqueMembers="true" levelType="TimeDays" hideMemberIf="Never">
+        <Property name="Tanggal Key" column="tanggal_key" type="Integer">
+        </Property>
+        <Property name="Tanggal Dalam Bulan" column="tanggal_dalam_bulan" type="Integer">
+        </Property>
+        <Property name="Hari Dalam Minggu" column="hari_dalam_minggu" type="Integer">
+        </Property>
+        <Property name="Nama Hari" column="nama_hari" type="String">
+        </Property>
+        <Property name="Is Akhir Pekan" column="is_akhir_pekan" type="Integer">
+        </Property>
+      </Level>
+    </Hierarchy>
+    <Hierarchy name="Mingguan" visible="true" hasAll="true" allMemberName="Semua Minggu" primaryKey="tanggal_key">
+      <Table name="dim_tanggal">
+      </Table>
+      <Level name="Tahun" visible="true" column="tahun" type="Integer" uniqueMembers="true" levelType="TimeYears" hideMemberIf="Never">
+      </Level>
+      <Level name="Minggu Dalam Tahun" visible="true" column="minggu_dalam_tahun" type="Integer" uniqueMembers="false" levelType="TimeWeeks" hideMemberIf="Never">
+      </Level>
+      <Level name="Tanggal" visible="true" column="tanggal" nameColumn="nama_hari" ordinalColumn="hari_dalam_minggu" type="Date" uniqueMembers="true" levelType="TimeDays" hideMemberIf="Never">
+      </Level>
+    </Hierarchy>
+  </Dimension>
+  <Dimension type="StandardDimension" visible="true" highCardinality="false" name="Vendor" description="Dimensi Vendor / Pemasok">
+    <Hierarchy visible="true" hasAll="true" allMemberName="Semua Vendor" primaryKey="sk_vendor">
+      <Table name="dim_vendor">
+      </Table>
+      <Level name="Credit Rating" visible="true" column="peringkat_kredit" type="Integer" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+      </Level>
+      <Level name="Vendor" visible="true" column="sk_vendor" nameColumn="nama_vendor" type="Integer" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        <Property name="Vendor ID" column="vendor_id" type="Integer">
+        </Property>
+        <Property name="Account Number" column="nomor_akun" type="String">
+        </Property>
+        <Property name="Status Aktif" column="status_aktif" type="String">
+        </Property>
+        <Property name="Versi" column="versi" type="Integer">
+        </Property>
+      </Level>
+    </Hierarchy>
+  </Dimension>
+  <Dimension type="StandardDimension" visible="true" highCardinality="false" name="Produk" description="Dimensi Produk">
+    <Hierarchy visible="true" hasAll="true" allMemberName="Semua Produk" primaryKey="sk_produk">
+      <Table name="dim_produk">
+      </Table>
+      <Level name="Kategori" visible="true" column="kategori" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+      </Level>
+      <Level name="Subkategori" visible="true" column="subkategori" type="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+      </Level>
+      <Level name="Produk" visible="true" column="sk_produk" nameColumn="nama_produk" type="Integer" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        <Property name="ID Produk" column="produk_id" type="Integer">
+        </Property>
+        <Property name="Kode Produk" column="kode_produk" type="String">
+        </Property>
+        <Property name="Warna" column="warna" type="String">
+        </Property>
+        <Property name="Biaya Standar" column="biaya_standar" type="Numeric">
+        </Property>
+        <Property name="Harga Jual" column="harga_jual" type="Numeric">
+        </Property>
+        <Property name="Versi" column="versi" type="Integer">
+        </Property>
+      </Level>
+    </Hierarchy>
+  </Dimension>
+  <Dimension type="StandardDimension" visible="true" highCardinality="false" name="Employee" description="Dimensi Karyawan">
+    <Hierarchy visible="true" hasAll="true" allMemberName="Semua Employee" primaryKey="sk_karyawan">
+      <Table name="dim_karyawan">
+      </Table>
+      <Level name="Job Title" visible="true" column="jabatan" type="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+      </Level>
+      <Level name="Employee" visible="true" column="sk_karyawan" nameColumn="nama_lengkap" type="Integer" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        <Property name="Employee ID" column="karyawan_id" type="Integer">
+        </Property>
+        <Property name="Jenis Kelamin" column="jenis_kelamin" type="String">
+        </Property>
+        <Property name="Tanggal Rekrut" column="tanggal_rekrut" type="Date">
+        </Property>
+        <Property name="Versi" column="versi" type="Integer">
+        </Property>
+      </Level>
+    </Hierarchy>
+  </Dimension>
+  <Dimension type="StandardDimension" visible="true" highCardinality="false" name="Ship Method" description="Dimensi Metode Pengiriman">
+    <Hierarchy visible="true" hasAll="true" allMemberName="Semua Ship Method" primaryKey="sk_ship_method">
+      <Table name="dim_ship_method">
+      </Table>
+      <Level name="Ship Method" visible="true" column="sk_ship_method" nameColumn="nama_metode_kirim" type="Integer" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        <Property name="Ship Method ID" column="ship_method_id" type="Integer">
+        </Property>
+        <Property name="Biaya Dasar" column="biaya_dasar" type="Numeric">
+        </Property>
+        <Property name="Tarif Per Unit" column="tarif_per_unit" type="Numeric">
+        </Property>
+        <Property name="Versi" column="versi" type="Integer">
+        </Property>
+      </Level>
+    </Hierarchy>
+  </Dimension>
+  <Dimension type="StandardDimension" visible="true" highCardinality="false" name="Geography" description="Dimensi Wilayah / Lokasi">
+    <Hierarchy visible="true" hasAll="true" allMemberName="Semua Lokasi" primaryKey="sk_geography">
+      <Table name="dim_geography">
+      </Table>
+      <Level name="Negara" visible="true" column="negara" type="String" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        <Property name="Kode Negara" column="kode_negara" type="String">
+        </Property>
+      </Level>
+      <Level name="Provinsi" visible="true" column="provinsi" type="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+        <Property name="Kode Provinsi" column="kode_provinsi" type="String">
+        </Property>
+      </Level>
+      <Level name="Kota" visible="true" column="kota" type="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+      </Level>
+      <Level name="Alamat" visible="true" column="sk_geography" nameColumn="address_id" type="Integer" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        <Property name="Address ID" column="address_id" type="Integer">
+        </Property>
+      </Level>
+    </Hierarchy>
+  </Dimension>
+  <Cube name="Purchasing" caption="Purchasing Analysis" visible="true" description="Cube Analisis Pembelian (fact_purchasing)" defaultMeasure="Line Total" cache="true" enabled="true">
+    <Table name="fact_purchasing">
+    </Table>
+    <DimensionUsage source="Tanggal" name="Order Date" visible="true" foreignKey="sk_tanggal" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="Vendor" name="Vendor" visible="true" foreignKey="sk_vendor" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="Produk" name="Produk" visible="true" foreignKey="sk_produk" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="Employee" name="Employee" visible="true" foreignKey="sk_karyawan" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="Ship Method" name="Ship Method" visible="true" foreignKey="sk_ship_method" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="Geography" name="Geography" visible="true" foreignKey="sk_geography" highCardinality="false">
+    </DimensionUsage>
+    <Dimension type="StandardDimension" visible="true" foreignKey="po_id" highCardinality="false" name="Purchase Order" description="Degenerate Dimension Purchase Order">
+      <Hierarchy visible="true" hasAll="true" allMemberName="Semua Purchase Order">
+        <Level name="Purchase Order ID" visible="true" column="po_id" type="Integer" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+        <Level name="Purchase Order Detail ID" visible="true" column="po_detail_id" type="Integer" uniqueMembers="true" levelType="Regular" hideMemberIf="Never">
+        </Level>
+      </Hierarchy>
+    </Dimension>
+    <Measure name="Order Qty" column="qty_order" datatype="Integer" formatString="#,##0" aggregator="sum">
+    </Measure>
+    <Measure name="Received Qty" column="qty_diterima" datatype="Integer" formatString="#,##0" aggregator="sum">
+    </Measure>
+    <Measure name="Rejected Qty" column="qty_ditolak" datatype="Integer" formatString="#,##0" aggregator="sum">
+    </Measure>
+    <Measure name="Stocked Qty" column="qty_masuk_stok" datatype="Integer" formatString="#,##0" aggregator="sum">
+    </Measure>
+    <Measure name="Unit Price" column="harga_satuan" datatype="Numeric" formatString="#,##0.00" aggregator="avg">
+    </Measure>
+    <Measure name="Line Total" column="total_harga_baris" datatype="Numeric" formatString="#,##0.00" aggregator="sum">
+    </Measure>
+    <Measure name="Jumlah Baris Transaksi" column="po_detail_id" datatype="Integer" formatString="#,##0" aggregator="count">
+    </Measure>
+    <Measure name="Jumlah Purchase Order" column="po_id" datatype="Integer" formatString="#,##0" aggregator="distinct-count">
+    </Measure>
+    <CalculatedMember name="Rejection Rate" formula="IIF([Measures].[Received Qty] = 0, NULL, [Measures].[Rejected Qty] / [Measures].[Received Qty])" dimension="Measures">
+      <CalculatedMemberProperty name="FORMAT_STRING" value="0.00%">
+      </CalculatedMemberProperty>
+    </CalculatedMember>
+    <CalculatedMember name="Fulfillment Rate" formula="IIF([Measures].[Order Qty] = 0, NULL, [Measures].[Received Qty] / [Measures].[Order Qty])" dimension="Measures">
+      <CalculatedMemberProperty name="FORMAT_STRING" value="0.00%">
+      </CalculatedMemberProperty>
+    </CalculatedMember>
+  </Cube>
+</Schema>

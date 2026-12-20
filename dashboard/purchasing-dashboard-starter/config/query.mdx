@@ -1,0 +1,55 @@
+# Query bisnis Purchasing (cube: Purchasing)
+# Semua query dijalankan server-side melalui queryId yang sudah di-allowlist.
+
+## Q1 — Tren nilai pembelian bulanan
+SELECT
+  {[Measures].[Line Total], [Measures].[Jumlah Purchase Order]} ON COLUMNS,
+  [Order Date.Kalender].[Bulan].Members ON ROWS
+FROM [Purchasing];
+
+## Q2 — Top 10 vendor berdasarkan nilai pembelian
+SELECT
+  {[Measures].[Line Total], [Measures].[Jumlah Purchase Order], [Measures].[Order Qty]} ON COLUMNS,
+  NON EMPTY TopCount([Vendor].[Vendor].Members, 10, [Measures].[Line Total]) ON ROWS
+FROM [Purchasing];
+
+## Q3 — Top vendor dengan rejection rate tertinggi
+WITH SET [Vendor Pernah Kirim] AS
+  Filter([Vendor].[Vendor].Members, [Measures].[Received Qty] > 0)
+SELECT
+  {[Measures].[Received Qty], [Measures].[Rejected Qty], [Measures].[Rejection Rate]} ON COLUMNS,
+  NON EMPTY TopCount([Vendor Pernah Kirim], 10, [Measures].[Rejection Rate]) ON ROWS
+FROM [Purchasing];
+
+## Q4 — Kinerja metode pengiriman
+SELECT
+  {[Measures].[Jumlah Purchase Order], [Measures].[Line Total], [Measures].[Fulfillment Rate], [Measures].[Rejection Rate]} ON COLUMNS,
+  NON EMPTY Order([Ship Method].[Ship Method].Members, [Measures].[Jumlah Purchase Order], BDESC) ON ROWS
+FROM [Purchasing];
+
+## Q5 — Nilai pembelian berdasarkan negara dan provinsi
+SELECT
+  {[Measures].[Line Total], [Measures].[Jumlah Purchase Order]} ON COLUMNS,
+  NON EMPTY Order(
+    Hierarchize(Union([Geography].[Negara].Members, [Geography].[Provinsi].Members)),
+    [Measures].[Line Total], DESC
+  ) ON ROWS
+FROM [Purchasing];
+
+## Analysis — Kategori produk
+SELECT
+  {[Measures].[Line Total], [Measures].[Order Qty], [Measures].[Jumlah Baris Transaksi]} ON COLUMNS,
+  NON EMPTY TopCount([Produk].[Kategori].Members, 10, [Measures].[Line Total]) ON ROWS
+FROM [Purchasing];
+
+## Analysis — Karyawan
+SELECT
+  {[Measures].[Line Total], [Measures].[Jumlah Purchase Order]} ON COLUMNS,
+  NON EMPTY TopCount([Employee].[Employee].Members, 10, [Measures].[Line Total]) ON ROWS
+FROM [Purchasing];
+
+## Analysis — Purchase Order
+SELECT
+  {[Measures].[Line Total], [Measures].[Jumlah Baris Transaksi]} ON COLUMNS,
+  NON EMPTY TopCount([Purchase Order].[Purchase Order ID].Members, 10, [Measures].[Line Total]) ON ROWS
+FROM [Purchasing];

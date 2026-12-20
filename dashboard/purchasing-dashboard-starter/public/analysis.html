@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Analysis | Purchasing Data Warehouse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .analysis-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .analysis-card,.note-card,.recommendation{background:#fff;border:1px solid var(--line);border-radius:11px;padding:18px;box-shadow:var(--shadow)}
+    .analysis-card h3,.note-card h3,.recommendation h3{font:700 13px Manrope;margin:0 0 9px}
+    .analysis-card p,.note-card p,.recommendation p{font-size:11px;line-height:1.75;color:#68788d;margin:7px 0}
+    .metric{font:800 23px Manrope;color:#263b59;display:block;margin:10px 0 3px}
+    .eyebrow{line-height:1.4}
+    .recommendation-list{display:grid;gap:12px;margin-top:14px}
+    .recommendation{display:grid;grid-template-columns:34px 1fr;gap:10px}
+    .recommendation .num{width:30px;height:30px;border-radius:9px;background:#edf3ff;color:#4a75bb;display:grid;place-items:center;font-weight:800}
+    .section-block{margin:24px 0}
+    .link-query{font-size:10px;font-weight:700;color:#557ab8;text-decoration:none}
+    .data-expect{display:inline-block;border-radius:5px;padding:3px 6px;background:#f1f5fb;color:#627895;font-size:9px;font-weight:700}
+    .proof-table td,.proof-table th{white-space:normal}
+    .status-message{font-size:11px;color:#7a8798;padding:12px;border:1px dashed #d8e0ea;border-radius:8px}
+    @media(max-width:760px){.analysis-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">P</div><div><strong>Procure<span>IQ</span></strong><small>ANALYTICS WORKSPACE</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav-link" href="/"><span class="nav-icon">▦</span> Dashboard</a>
+    <a class="nav-link active" href="/analysis"><span class="nav-icon">◉</span> Analysis</a>
+    <a class="nav-link" href="/olap"><span class="nav-icon">▤</span> OLAP View</a>
+    <div class="sidebar-bottom"><div class="connection-card"><div class="connection-top"><span class="status-dot" id="connectionDot"></span><b id="connectionTitle">Checking OLAP</b></div><p id="connectionMessage">Memeriksa koneksi ke Mondrian.</p></div><div class="profile"><div class="avatar">K3</div><div><b>Kelompok 3</b><small>Purchasing Data Warehouse</small></div></div></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div><div class="eyebrow">DATA WAREHOUSE / PURCHASING</div><h1>Analysis</h1><p class="subtitle">Temuan dan rekomendasi berdasarkan dimensi pada schema cube Purchasing.</p></div><div class="top-actions"><span class="live-indicator"><i></i> DATA DRIVEN</span></div></header>
+    <section class="filter-row"><div class="filter-copy"><span class="filter-icon">⏷</span><div><b>Filter Periode</b><small>Filter tahun digunakan pada seluruh bagian Analysis</small></div></div><label class="select-wrap"><span>Tahun</span><select id="yearFilter"><option value="">Semua Tahun</option></select></label><button class="reset-button" id="resetButton">Reset filter</button></section>
+    <div class="error-banner hidden" id="errorBanner" role="alert"><b>Analisis belum berhasil dimuat.</b><span id="errorText"></span><button id="retryButton">Coba lagi</button></div>
+    <section class="section-heading"><div><div class="eyebrow">EXECUTIVE FINDINGS</div><h2>Temuan Utama</h2></div><span class="section-note" id="lastUpdated">Menunggu data OLAP</span></section>
+    <div class="analysis-grid">
+      <article class="analysis-card" id="time"><div class="eyebrow">DIMENSI TANGGAL</div><h3>1. Pola Pembelian Bulanan</h3><p>Bulan dengan nilai pembelian terbesar pada periode yang dipilih adalah <strong data-v="topMonthName">—</strong>, dengan nilai <strong data-v="topMonthValue">—</strong>.</p><a class="link-query" href="/olap#q1-trend">Buka query Q1 di OLAP View →</a></article>
+      <article class="analysis-card" id="vendor"><div class="eyebrow">DIMENSI VENDOR</div><h3>2. Konsentrasi Nilai Pembelian</h3><p>Vendor dengan nilai pembelian terbesar adalah <strong data-v="topVendorName">—</strong>, dengan nilai <strong data-v="topVendorValue">—</strong>. Porsinya terhadap total nilai pembelian sebesar <strong data-v="topVendorShare">—</strong>.</p><a class="link-query" href="/olap#q2-vendor">Buka query Q2 di OLAP View →</a></article>
+      <article class="analysis-card" id="rejection"><div class="eyebrow">DIMENSI VENDOR</div><h3>3. Tingkat Penolakan</h3><p>Vendor dengan rejection rate tertinggi adalah <strong data-v="rejectionVendorName">—</strong>, dengan tingkat penolakan <strong data-v="rejectionRate">—</strong>.</p><p data-expect="lower">Arah perbaikan: rejection rate lebih rendah.</p><a class="link-query" href="/olap#q3-rejection">Buka query Q3 di OLAP View →</a></article>
+      <article class="analysis-card" id="product"><div class="eyebrow">DIMENSI PRODUK</div><h3>4. Kontribusi Kategori Produk</h3><p>Kategori produk dengan nilai pembelian terbesar adalah <strong data-v="productName">—</strong>, dengan total nilai pembelian <strong data-v="productValue">—</strong>.</p><a class="link-query" href="/olap#a-product">Buka query kategori produk di OLAP View →</a></article>
+      <article class="analysis-card" id="employee"><div class="eyebrow">DIMENSI KARYAWAN</div><h3>5. Aktivitas Karyawan</h3><p>Karyawan dengan nilai pembelian tertinggi yang tercatat adalah <strong data-v="employeeName">—</strong>, dengan nilai transaksi <strong data-v="employeeValue">—</strong>.</p><a class="link-query" href="/olap#a-employee">Buka query karyawan di OLAP View →</a></article>
+      <article class="analysis-card" id="shipping"><div class="eyebrow">DIMENSI PENGIRIMAN</div><h3>6. Metode Pengiriman</h3><p>Metode dengan jumlah PO terbanyak adalah <strong data-v="shippingName">—</strong>, dengan <strong data-v="shippingPO">—</strong> PO. Fulfillment rate kelompok ini sebesar <strong data-v="shippingFulfillment">—</strong>.</p><p data-expect="higher">Arah perbaikan: fulfillment rate lebih tinggi.</p><a class="link-query" href="/olap#q4-shipping">Buka query Q4 di OLAP View →</a></article>
+      <article class="analysis-card" id="geography"><div class="eyebrow">DIMENSI GEOGRAFI</div><h3>7. Distribusi Wilayah</h3><p>Negara dengan nilai pembelian terbesar adalah <strong data-v="geographyName">—</strong>, dengan nilai <strong data-v="geographyValue">—</strong>.</p><a class="link-query" href="/olap#q5-geography">Buka query Q5 di OLAP View →</a></article>
+      <article class="analysis-card" id="purchase-order"><div class="eyebrow">DIMENSI PURCHASE ORDER</div><h3>8. Purchase Order Bernilai Tertinggi</h3><p>Purchase Order dengan nilai transaksi terbesar adalah <strong data-v="purchaseOrderName">—</strong>, dengan nilai <strong data-v="purchaseOrderValue">—</strong>.</p><a class="link-query" href="/olap#a-purchase-order">Buka query Purchase Order di OLAP View →</a></article>
+    </div>
+    <section class="section-block"><div class="section-heading"><div><div class="eyebrow">ACTION PLAN</div><h2>Rekomendasi</h2></div></div>
+      <div class="recommendation-list">
+        <article class="recommendation"><div class="num">1</div><div><h3>Evaluasi vendor dengan rejection rate tertinggi</h3><p>Lakukan pemeriksaan kualitas barang, ketepatan spesifikasi, dan tindak lanjut penerimaan untuk vendor <strong data-v="recoVendorName">—</strong>. Pantau perubahan rejection rate pada periode berikutnya.</p></div></article>
+        <article class="recommendation"><div class="num">2</div><div><h3>Evaluasi komposisi pembelian per kategori</h3><p>Gunakan kontribusi kategori <strong data-v="recoProductName">—</strong> sebagai titik awal peninjauan kebutuhan, anggaran, dan ketergantungan pembelian. Bandingkan dengan kebutuhan operasional sebelum mengubah alokasi.</p></div></article>
+        <article class="recommendation"><div class="num">3</div><div><h3>Monitor kinerja metode pengiriman</h3><p>Bandingkan fulfillment rate dan rejection rate antar-metode. Pertahankan metode yang memenuhi kebutuhan layanan, dan evaluasi metode yang menunjukkan kinerja lebih rendah.</p></div></article>
+      </div>
+    </section>
+    <section class="section-block"><div class="section-heading"><div><div class="eyebrow">SQL VALIDATION</div><h2>Bukti Angka Cocok per Tahun</h2></div></div><div class="note-card"><p>Bagian ini membandingkan hasil SQL PostgreSQL langsung dengan hasil OLAP untuk tahun yang dipilih. Koneksi SQL harus memakai user baca-saja.</p><div id="sqlEvidence" class="status-message">Memeriksa konfigurasi koneksi PostgreSQL…</div></div></section>
+    <section class="section-block"><div class="section-heading"><div><div class="eyebrow">DATA DOCUMENTATION</div><h2>Catatan Data dan Penjelajah</h2></div></div><div class="analysis-grid">
+      <article class="note-card"><h3>Sumber dan cakupan</h3><p>Sumber analisis adalah cube <strong>Purchasing</strong> yang dibentuk dari fact_purchasing dan dimensi Tanggal, Vendor, Produk, Employee, Ship Method, dan Geography.</p><p>Filter tahun mengikuti anggota tahun yang benar-benar tersedia pada cube.</p></article>
+      <article class="note-card"><h3>Definisi metrik</h3><p><strong>Line Total</strong> adalah penjumlahan nilai transaksi pembelian.</p><p><strong>Fulfillment Rate</strong> = Received Qty / Order Qty.</p><p><strong>Rejection Rate</strong> = Rejected Qty / Received Qty, sesuai calculated member pada schema cube. Nilai tidak dihitung jika penyebut nol.</p></article>
+    </div></section>
+    <footer class="footer"><span>Purchasing Data Warehouse · Kelompok 3</span><span><a href="/">Dashboard</a> · <a href="/olap">OLAP View</a></span></footer>
+  </main>
+</div>
+<script src="/analysis.js"></script>
+</body></html>

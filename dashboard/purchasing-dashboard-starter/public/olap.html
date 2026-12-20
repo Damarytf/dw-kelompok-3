@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OLAP View | Purchasing Data Warehouse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    .query-list{display:grid;gap:14px}
+    .query-card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:17px 18px;box-shadow:var(--shadow)}
+    .query-card h3{font:700 13px Manrope;margin:0 0 5px}
+    .query-card p{font-size:10px;color:#8190a5;margin:0 0 12px}
+    .query-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .query-actions button{border:0;border-radius:7px;padding:8px 12px;background:#203653;color:#fff;font:600 10px 'DM Sans';cursor:pointer}
+    .query-actions a{font-size:10px;color:#557ab8;text-decoration:none;font-weight:700}
+    .query-result{margin-top:14px;overflow:auto}
+    .query-result pre{font:10px/1.6 ui-monospace,monospace;background:#f6f8fb;border:1px solid #e8edf3;border-radius:8px;padding:12px;overflow:auto;max-height:260px;white-space:pre-wrap}
+    .jpivot-frame{width:100%;height:640px;border:1px solid var(--line);border-radius:10px;background:#fff}
+    .jpivot-note{border:1px dashed #d7e0ea;border-radius:9px;padding:13px;color:#6e7d90;font-size:11px;line-height:1.6}
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">P</div><div><strong>Procure<span>IQ</span></strong><small>ANALYTICS WORKSPACE</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <a class="nav-link" href="/"><span class="nav-icon">▦</span> Dashboard</a>
+    <a class="nav-link" href="/analysis"><span class="nav-icon">◉</span> Analysis</a>
+    <a class="nav-link active" href="/olap"><span class="nav-icon">▤</span> OLAP View</a>
+    <div class="sidebar-bottom"><div class="connection-card"><div class="connection-top"><span class="status-dot" id="connectionDot"></span><b id="connectionTitle">Checking OLAP</b></div><p id="connectionMessage">Memeriksa koneksi ke Mondrian.</p></div><div class="profile"><div class="avatar">K3</div><div><b>Kelompok 3</b><small>Purchasing Data Warehouse</small></div></div></div>
+  </aside>
+  <main class="main-content">
+    <header class="topbar"><div><div class="eyebrow">DATA WAREHOUSE / EXPLORATION</div><h1>OLAP View</h1><p class="subtitle">Jalankan query yang sudah ditentukan di backend dan telusuri hasil cube Purchasing.</p></div><div class="top-actions"><span class="live-indicator"><i></i> MDX QUERY</span></div></header>
+    <section class="filter-row"><div class="filter-copy"><span class="filter-icon">⏷</span><div><b>Filter Periode</b><small>Filter tahun berlaku untuk setiap query yang dijalankan</small></div></div><label class="select-wrap"><span>Tahun</span><select id="yearFilter"><option value="">Semua Tahun</option></select></label><button class="reset-button" id="resetButton">Reset filter</button></section>
+    <div class="error-banner hidden" id="errorBanner" role="alert"><b>Query belum berhasil.</b><span id="errorText"></span><button id="retryButton">Coba lagi</button></div>
+    <section class="section-heading"><div><div class="eyebrow">QUERY CATALOG</div><h2>Query Analisis</h2></div><span class="section-note">Query ditentukan di server; browser hanya mengirim queryId.</span></section>
+    <div id="queryList" class="query-list"><div class="status-message">Memuat daftar query…</div></div>
+    <section class="section-block"><div class="section-heading"><div><div class="eyebrow">TOMCAT 9 / JPIVOT</div><h2>JPivot Workbench</h2></div></div><div id="jpivotContainer" class="jpivot-note">Memeriksa konfigurasi URL JPivot…</div></section>
+    <footer class="footer"><span>Purchasing Data Warehouse · Kelompok 3</span><span><a href="/">Dashboard</a> · <a href="/analysis">Analysis</a></span></footer>
+  </main>
+</div>
+<script src="/olap.js"></script>
+</body></html>

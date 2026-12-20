@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<DataSources>
+  <DataSource>
+    <DataSourceName>Foodmart</DataSourceName>
+    <DataSourceDescription>Foodmart Sample Data</DataSourceDescription>
+    <URL>http://localhost:8080/emondrian/xmla</URL>
+    <DataSourceInfo>Provider=mondrian;Jdbc=jdbc:hsqldb:res:/hsqldb-foodmart/foodmart;JdbcDrivers=org.hsqldb.jdbc.JDBCDriver</DataSourceInfo>
+    <ProviderName>Mondrian</ProviderName>
+    <ProviderType>MDP</ProviderType>
+    <AuthenticationMode>Unauthenticated</AuthenticationMode>
+    <Catalogs>
+      <Catalog name="FoodMart">
+        <Definition>/WEB-INF/schema/Foodmart.xml</Definition>
+      </Catalog>
+
+      <Catalog name="OnTime">
+        <DataSourceInfo>Provider=mondrian;Jdbc=jdbc:clickhouse://clickhouse:8123/default?user=default&amp;password=&amp;max_query_size=100000000&amp;max_ast_elements=100000000&amp;socket_timeout=300000&amp;max_expanded_ast_elements=100000000;JdbcDrivers=com.clickhouse.jdbc.ClickHouseDriver</DataSourceInfo>
+        <Definition>/WEB-INF/schema/OnTime.xml</Definition>
+      </Catalog>
+
+      <Catalog name="Purchasing">
+        <DataSourceInfo>Provider=mondrian;Jdbc=jdbc:postgresql://host.docker.internal:5432/postgres;JdbcUser=${env:EMONDRIAN_SRC_PURCHASING_USER};JdbcPassword=${env:EMONDRIAN_SRC_PURCHASING_PASSWORD};JdbcDrivers=org.postgresql.Driver</DataSourceInfo>
+        <Definition>/WEB-INF/schema/Purchasing.xml</Definition>
+      </Catalog>
+    </Catalogs>
+  </DataSource>
+</DataSources>
